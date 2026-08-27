@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Candidature universitaire</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Formulaire de candidature</h1>
+
+    <p class="subtitle">
+        Veuillez remplir tous les champs
+    </p>
+
+    <form id="candidatureForm">
+
+        <!-- NOM -->
+        <div class="form-group">
+
+            <label for="nom">
+                Nom
+            </label>
+
+            <input
+                type="text"
+                id="nom"
+                placeholder="Entrez votre nom"
+                required
+            >
+
+        </div>
+
+
+        <!-- PRENOM -->
+        <div class="form-group">
+
+            <label for="prenom">
+                Prénom
+            </label>
+
+            <input
+                type="text"
+                id="prenom"
+                placeholder="Entrez votre prénom"
+                required
+            >
+
+        </div>
+
+
+        <!-- PAYS -->
+        <div class="form-group">
+
+            <label for="pays">
+                Pays
+            </label>
+
+            <select
+                id="pays"
+                required
+            >
+
+                <option value="">
+                    Chargement des pays...
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- UNIVERSITE -->
+        <div class="form-group">
+
+            <label for="universite">
+                Université
+            </label>
+
+            <select
+                id="universite"
+                required
+                disabled
+            >
+
+                <option value="">
+                    Choisissez d'abord un pays
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            type="submit"
+            id="btnSubmit"
+        >
+            Envoyer la candidature
+        </button>
+
+    </form>
+
+
+    <div id="message"></div>
+
+
+    <section class="candidatures">
+
+        <h2>
+            Mes candidatures
+        </h2>
+
+        <div id="listeCandidatures"></div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

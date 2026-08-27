@@ -1,0 +1,67 @@
+<?php
+
+header("Content-Type: application/json; charset=UTF-8");
+
+require_once "../config/database.php";
+
+
+if (!isset($_GET["id_pays"])) {
+
+    http_response_code(400);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "ID pays manquant"
+    ]);
+
+    exit;
+}
+
+
+$id_pays = (int) $_GET["id_pays"];
+
+
+try {
+
+    $sql = "
+        SELECT
+            id_universite,
+            nom_universite,
+            ville
+        FROM universites
+        WHERE id_pays = ?
+        ORDER BY nom_universite ASC
+    ";
+
+
+    $stmt =
+        $pdo->prepare($sql);
+
+
+    $stmt->execute([
+        $id_pays
+    ]);
+
+
+    $universites =
+        $stmt->fetchAll();
+
+
+    echo json_encode(
+        $universites,
+        JSON_UNESCAPED_UNICODE
+    );
+
+
+} catch (PDOException $e) {
+
+    http_response_code(500);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Erreur serveur"
+    ]);
+
+}
+
+?>
